@@ -1,0 +1,10 @@
+{
+  "services": {
+    "check_update": {
+      "service": "mdi:github"
+    },
+    "clear_events": {
+      "service": "mdi:delete-sweep-outline"
+    }
+  }
+}

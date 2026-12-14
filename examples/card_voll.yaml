@@ -1,0 +1,21 @@
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 9b7977ab29dde6bdf23083cf99a4908872afa51acdf32a242e92c2973a75381d
+# Beispiel: Karte mit allen wichtigen Optionen und eigenen Farben.
+type: custom:ecowitt-manager-card
+title: Wetter und Garten
+default_tab: weather
+show_weather: true
+show_sensors: true
+show_rain: true
+show_soil: true
+show_battery: true
+show_settings: true
+max_rows: 100
+zoom: 100
+show_stats: true
+show_search: true
+show_filter_bar: true
+default_sort: battery
+show_diagnostic: false
+color_tab_active: "#3b6642"
+color_icon_rain: "#1e88e5"
+color_icon_soil: "#8d6e63"

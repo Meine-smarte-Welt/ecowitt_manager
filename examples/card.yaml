@@ -1,0 +1,6 @@
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): a3f18fa4b35c470a55332cf8820958113623f2ea55e59bd0ba3d99c9300fb299
+# Beispiel: Karte mit Standardwerten. Alle Funktionen von 0.1.0 sind experimentell,
+# immer aktiv und in der Karte gekennzeichnet (siehe EXPERIMENTELL.md).
+type: custom:ecowitt-manager-card
+title: Ecowitt Manager
+default_tab: weather

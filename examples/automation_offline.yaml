@@ -1,0 +1,14 @@
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): e45b4a22dbdca14d176fe36d223024f2756fdaf23f679afa9f2dcd894cc5d6eb
+# Beispiel: Meldung, wenn ein Sensor keine Werte mehr liefert (nach der eingestellten Verzögerung).
+# Voraussetzung: Option "Ereignisse senden" ist eingeschaltet (Standard).
+alias: Ecowitt Sensor offline
+description: Sendet eine Nachricht, wenn Ecowitt Manager einen Sensor als offline meldet.
+triggers:
+  - trigger: event
+    event_type: ecowitt_manager_device_offline
+actions:
+  - action: notify.notify
+    data:
+      title: "Ecowitt: Sensor offline"
+      message: "{{ trigger.event.data.name }} ({{ trigger.event.data.model }}) sendet keine Werte mehr."
+mode: queued

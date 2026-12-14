@@ -1,0 +1,358 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ecowitt Manager {version}",
+        "description": "Where should Ecowitt Manager get the data of your weather station from?\n\n**Own reception:** The gateway sends directly to Ecowitt Manager. It creates all sensors itself (including derived values such as dew point, heat index, compass direction and total rain). You then enter a new address in the gateway.\n\n**Read along with the official Ecowitt integration:** Nothing changes on the gateway. The manager reads the existing Ecowitt entities and only creates overview sensors.\n\nDo you like Ecowitt Manager? [Subscribe on YouTube]({youtube}) · [Support]({linktree}) · [Feedback or wish]({feedback}). Everything stays usable without subscribing.",
+        "data": {
+          "source": "Data source"
+        }
+      },
+      "ecowitt": {
+        "title": "Choose Ecowitt configuration",
+        "description": "Choose the configuration of the official Ecowitt integration the manager should read.",
+        "data": {
+          "ecowitt_entry_id": "Ecowitt configuration"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure",
+        "description": "In the gateway (WS View Plus or the gateway's web interface) under **Weather Services → Customized** enter:\n\n- Protocol: **Ecowitt**\n- Server: `{server}`\n- Port: `{port}`\n- Path: `{path}`\n- Interval: 60 seconds\n\n“Create new webhook address” replaces the path. You then have to enter it in the gateway again.",
+        "data": {
+          "new_webhook": "Create new webhook address",
+          "ecowitt_entry_id": "Ecowitt configuration"
+        }
+      }
+    },
+    "create_entry": {
+      "default": "Done. Now enter in the gateway (WS View Plus or the gateway's web interface) under **Weather Services → Customized**:\n\n- Protocol: **Ecowitt**\n- Server: `{server}`\n- Port: `{port}`\n- Path: `{path}`\n- Interval: 60 seconds\n\nThe gateway can only send to **one** custom target. If the official Ecowitt integration was used before, it will no longer receive new values. You can also find the address later under Configure.\n\nDo you like Ecowitt Manager? [Subscribe on YouTube]({youtube}) · [Support]({linktree}) · [Feedback or wish]({feedback}). Everything stays usable without subscribing."
+    },
+    "abort": {
+      "no_ecowitt": "The official “Ecowitt” integration is not set up. Set it up first or choose “Own reception”.",
+      "already_configured": "The manager is already set up for this Ecowitt configuration.",
+      "reconfigure_successful": "Saved."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ecowitt Manager",
+        "description": "Version {version} · Update: {update_info}\nData source: {source}\n\nDo you like Ecowitt Manager? [Subscribe on YouTube]({youtube}) · [Support]({linktree}) · [Feedback or wish]({feedback}). Everything stays usable without subscribing.",
+        "data": {
+          "battery_low": "Battery low from",
+          "battery_critical": "Battery critical from",
+          "offline_delay": "Report offline after",
+          "events_enabled": "Send events",
+          "unknown_sensors": "Create sensors for unknown values"
+        },
+        "data_description": {
+          "battery_low": "Applies to sensors reporting a voltage or level (percent estimated). Sensors that only report “ok” or “low” count when “low”.",
+          "offline_delay": "How long a sensor may send no data before it counts as offline. Gateways send up to every 10 minutes.",
+          "events_enabled": "ecowitt_manager_device_offline, _device_online, _device_joined, _battery_low, _rain_started, _rain_stopped, _lightning_detected",
+          "unknown_sensors": "Own reception only: values the manager does not know yet appear as a diagnostic sensor with their raw value."
+        }
+      }
+    }
+  },
+  "selector": {
+    "source_select": {
+      "options": {
+        "webhook": "Own reception (gateway sends to Ecowitt Manager, all sensors)",
+        "ecowitt": "Read along with the official Ecowitt integration (no change on the gateway)"
+      }
+    }
+  },
+  "device": {
+    "outdoor": {
+      "name": "Weather station {model}"
+    },
+    "rain": {
+      "name": "Rain gauge {model}"
+    },
+    "wh57": {
+      "name": "Lightning sensor"
+    },
+    "wh45": {
+      "name": "Air quality {model}"
+    },
+    "wn38": {
+      "name": "Black globe thermometer"
+    },
+    "wh25": {
+      "name": "Indoor sensor"
+    },
+    "wh31_ch": {
+      "name": "Thermo-hygrometer channel {channel}"
+    },
+    "wn34_ch": {
+      "name": "Temperature probe channel {channel}"
+    },
+    "wh51_ch": {
+      "name": "Soil moisture channel {channel}"
+    },
+    "wh52_ch": {
+      "name": "Soil EC channel {channel}"
+    },
+    "wh41_ch": {
+      "name": "Particulate matter channel {channel}"
+    },
+    "wh55_ch": {
+      "name": "Leak channel {channel}"
+    },
+    "wn35_ch": {
+      "name": "Leaf wetness channel {channel}"
+    },
+    "wh54_ch": {
+      "name": "Distance channel {channel}"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Temperature"
+      },
+      "humidity": {
+        "name": "Humidity"
+      },
+      "dew_point": {
+        "name": "Dew point"
+      },
+      "feels_like": {
+        "name": "Feels like"
+      },
+      "wind_chill": {
+        "name": "Wind chill"
+      },
+      "heat_index": {
+        "name": "Heat index"
+      },
+      "indoor_temperature": {
+        "name": "Indoor temperature"
+      },
+      "indoor_humidity": {
+        "name": "Indoor humidity"
+      },
+      "indoor_dew_point": {
+        "name": "Indoor dew point"
+      },
+      "pressure_relative": {
+        "name": "Relative pressure"
+      },
+      "pressure_absolute": {
+        "name": "Absolute pressure"
+      },
+      "vpd": {
+        "name": "Vapour pressure deficit"
+      },
+      "wind_speed": {
+        "name": "Wind speed"
+      },
+      "wind_speed_avg10m": {
+        "name": "Wind speed 10-minute average"
+      },
+      "wind_gust": {
+        "name": "Wind gust"
+      },
+      "wind_gust_max_daily": {
+        "name": "Max gust today"
+      },
+      "wind_direction": {
+        "name": "Wind direction"
+      },
+      "wind_direction_avg10m": {
+        "name": "Wind direction 10-minute average"
+      },
+      "wind_direction_cardinal": {
+        "name": "Wind direction (compass)"
+      },
+      "solar_radiation": {
+        "name": "Solar radiation"
+      },
+      "illuminance": {
+        "name": "Illuminance"
+      },
+      "uv_index": {
+        "name": "UV index"
+      },
+      "rain_rate": {
+        "name": "Rain rate"
+      },
+      "rain_event": {
+        "name": "Event rain"
+      },
+      "rain_hourly": {
+        "name": "Hourly rain"
+      },
+      "rain_daily": {
+        "name": "Daily rain"
+      },
+      "rain_weekly": {
+        "name": "Weekly rain"
+      },
+      "rain_monthly": {
+        "name": "Monthly rain"
+      },
+      "rain_yearly": {
+        "name": "Yearly rain"
+      },
+      "rain_total": {
+        "name": "Total rain"
+      },
+      "rain_24h": {
+        "name": "Rain 24 hours"
+      },
+      "capacitor_voltage": {
+        "name": "Capacitor voltage"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "battery_voltage": {
+        "name": "Battery voltage"
+      },
+      "battery_estimate": {
+        "name": "Battery (estimated)"
+      },
+      "soil_moisture": {
+        "name": "Soil moisture"
+      },
+      "soil_ad": {
+        "name": "Soil moisture raw value"
+      },
+      "soil_ec": {
+        "name": "Conductivity"
+      },
+      "soil_ec_ad": {
+        "name": "Conductivity raw value"
+      },
+      "soil_temperature": {
+        "name": "Probe temperature"
+      },
+      "lightning_distance": {
+        "name": "Lightning distance"
+      },
+      "lightning_count": {
+        "name": "Lightning strikes today"
+      },
+      "lightning_last": {
+        "name": "Last lightning strike"
+      },
+      "pm25": {
+        "name": "PM2.5"
+      },
+      "pm25_avg24h": {
+        "name": "PM2.5 24-hour average"
+      },
+      "pm10": {
+        "name": "PM10"
+      },
+      "pm10_avg24h": {
+        "name": "PM10 24-hour average"
+      },
+      "pm1": {
+        "name": "PM1"
+      },
+      "pm1_avg24h": {
+        "name": "PM1 24-hour average"
+      },
+      "pm4": {
+        "name": "PM4"
+      },
+      "pm4_avg24h": {
+        "name": "PM4 24-hour average"
+      },
+      "co2": {
+        "name": "CO2"
+      },
+      "co2_avg24h": {
+        "name": "CO2 24-hour average"
+      },
+      "leaf_wetness": {
+        "name": "Leaf wetness"
+      },
+      "depth": {
+        "name": "Distance"
+      },
+      "depth_index": {
+        "name": "Total depth index"
+      },
+      "air_gap": {
+        "name": "Air gap"
+      },
+      "heater_count": {
+        "name": "Heater counter"
+      },
+      "black_globe_temperature": {
+        "name": "Black globe temperature"
+      },
+      "wet_bulb_globe_temperature": {
+        "name": "WBGT"
+      },
+      "runtime": {
+        "name": "Uptime"
+      },
+      "heap": {
+        "name": "Free memory"
+      },
+      "interval": {
+        "name": "Upload interval"
+      },
+      "unknown": {
+        "name": "Value {key}"
+      },
+      "overview_devices": {
+        "name": "Sensors"
+      },
+      "overview_offline": {
+        "name": "Sensors offline"
+      },
+      "overview_battery_low": {
+        "name": "Battery low"
+      },
+      "overview_battery_critical": {
+        "name": "Battery critical"
+      },
+      "overview_last_data": {
+        "name": "Last data received"
+      }
+    },
+    "binary_sensor": {
+      "leak": {
+        "name": "Leak"
+      },
+      "battery_low": {
+        "name": "Battery low"
+      },
+      "raining": {
+        "name": "Rain"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Ecowitt Manager is not loaded."
+    }
+  },
+  "services": {
+    "check_update": {
+      "name": "Check for update",
+      "description": "Checks right away whether a new version of Ecowitt Manager is available on GitHub.",
+      "fields": {
+        "entry_id": {
+          "name": "Entry",
+          "description": "Only needed if Ecowitt Manager is set up more than once."
+        }
+      }
+    },
+    "clear_events": {
+      "name": "Clear event log",
+      "description": "Clears the event log shown in the card.",
+      "fields": {
+        "entry_id": {
+          "name": "Entry",
+          "description": "Only needed if Ecowitt Manager is set up more than once."
+        }
+      }
+    }
+  }
+}

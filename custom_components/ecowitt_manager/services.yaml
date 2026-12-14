@@ -1,0 +1,17 @@
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 55f8300453cfa9bf418fd0a0c54b18feba6c9ae5db0b84dccefd258bdabf15b2
+check_update:
+  fields:
+    entry_id:
+      required: false
+      example: "01JABCDEF..."
+      selector:
+        config_entry:
+          integration: ecowitt_manager
+clear_events:
+  fields:
+    entry_id:
+      required: false
+      example: "01JABCDEF..."
+      selector:
+        config_entry:
+          integration: ecowitt_manager

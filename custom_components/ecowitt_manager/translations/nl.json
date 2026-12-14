@@ -1,0 +1,358 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ecowitt Manager {version}",
+        "description": "Waar moet Ecowitt Manager de gegevens van je weerstation vandaan halen?\n\n**Eigen ontvangst:** De gateway stuurt rechtstreeks naar Ecowitt Manager. Die maakt alle sensoren zelf aan (ook afgeleide waarden zoals dauwpunt, hitte-index, windrichting als kompasrichting en totale regen). Daarna voer je in de gateway een nieuw adres in.\n\n**Meelezen met de officiële Ecowitt-integratie:** Aan de gateway verandert niets. De manager leest de bestaande Ecowitt-entiteiten en maakt alleen overzichtssensoren aan.\n\nVind je Ecowitt Manager handig? [Abonneren op YouTube]({youtube}) · [Steunen]({linktree}) · [Feedback of wens]({feedback}). Alles blijft zonder abonnement bruikbaar.",
+        "data": {
+          "source": "Gegevensbron"
+        }
+      },
+      "ecowitt": {
+        "title": "Ecowitt-configuratie kiezen",
+        "description": "Kies de configuratie van de officiële Ecowitt-integratie die de manager moet meelezen.",
+        "data": {
+          "ecowitt_entry_id": "Ecowitt-configuratie"
+        }
+      },
+      "reconfigure": {
+        "title": "Opnieuw configureren",
+        "description": "Voer in de gateway (WS View Plus of de webinterface van de gateway) onder **Weather Services → Customized** in:\n\n- Protocol: **Ecowitt**\n- Server: `{server}`\n- Poort: `{port}`\n- Pad: `{path}`\n- Interval: 60 seconden\n\n„Nieuw webhookadres aanmaken” vervangt het pad. Daarna moet je het opnieuw in de gateway invoeren.",
+        "data": {
+          "new_webhook": "Nieuw webhookadres aanmaken",
+          "ecowitt_entry_id": "Ecowitt-configuratie"
+        }
+      }
+    },
+    "create_entry": {
+      "default": "Klaar. Voer nu in de gateway (WS View Plus of de webinterface van de gateway) onder **Weather Services → Customized** in:\n\n- Protocol: **Ecowitt**\n- Server: `{server}`\n- Poort: `{port}`\n- Pad: `{path}`\n- Interval: 60 seconden\n\nDe gateway kan maar naar **één** eigen doel sturen. Werd eerder de officiële Ecowitt-integratie gebruikt, dan krijgt die daarna geen nieuwe waarden meer. Het adres vind je later ook onder Configureren.\n\nVind je Ecowitt Manager handig? [Abonneren op YouTube]({youtube}) · [Steunen]({linktree}) · [Feedback of wens]({feedback}). Alles blijft zonder abonnement bruikbaar."
+    },
+    "abort": {
+      "no_ecowitt": "De officiële integratie „Ecowitt” is niet ingesteld. Stel die eerst in of kies „Eigen ontvangst”.",
+      "already_configured": "De manager is al ingesteld voor deze Ecowitt-configuratie.",
+      "reconfigure_successful": "Opgeslagen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ecowitt Manager",
+        "description": "Versie {version} · Update: {update_info}\nGegevensbron: {source}\n\nVind je Ecowitt Manager handig? [Abonneren op YouTube]({youtube}) · [Steunen]({linktree}) · [Feedback of wens]({feedback}). Alles blijft zonder abonnement bruikbaar.",
+        "data": {
+          "battery_low": "Batterij laag vanaf",
+          "battery_critical": "Batterij kritiek vanaf",
+          "offline_delay": "Offline melden na",
+          "events_enabled": "Gebeurtenissen versturen",
+          "unknown_sensors": "Sensoren aanmaken voor onbekende waarden"
+        },
+        "data_description": {
+          "battery_low": "Geldt voor sensoren met een spanning of niveau (percentage geschat). Sensoren die alleen „in orde” of „zwak” melden, tellen bij „zwak”.",
+          "offline_delay": "Hoe lang een sensor geen gegevens mag sturen voordat hij als offline geldt. Gateways sturen tot elke 10 minuten.",
+          "events_enabled": "ecowitt_manager_device_offline, _device_online, _device_joined, _battery_low, _rain_started, _rain_stopped, _lightning_detected",
+          "unknown_sensors": "Alleen bij eigen ontvangst: waarden die de manager nog niet kent, verschijnen als diagnosesensor met hun ruwe waarde."
+        }
+      }
+    }
+  },
+  "selector": {
+    "source_select": {
+      "options": {
+        "webhook": "Eigen ontvangst (gateway stuurt naar Ecowitt Manager, alle sensoren)",
+        "ecowitt": "Meelezen met de officiële Ecowitt-integratie (geen wijziging aan de gateway)"
+      }
+    }
+  },
+  "device": {
+    "outdoor": {
+      "name": "Weerstation {model}"
+    },
+    "rain": {
+      "name": "Regenmeter {model}"
+    },
+    "wh57": {
+      "name": "Bliksemsensor"
+    },
+    "wh45": {
+      "name": "Luchtkwaliteit {model}"
+    },
+    "wn38": {
+      "name": "Globethermometer"
+    },
+    "wh25": {
+      "name": "Binnensensor"
+    },
+    "wh31_ch": {
+      "name": "Thermo-hygrometer kanaal {channel}"
+    },
+    "wn34_ch": {
+      "name": "Temperatuurvoeler kanaal {channel}"
+    },
+    "wh51_ch": {
+      "name": "Bodemvocht kanaal {channel}"
+    },
+    "wh52_ch": {
+      "name": "Bodem-EC kanaal {channel}"
+    },
+    "wh41_ch": {
+      "name": "Fijnstof kanaal {channel}"
+    },
+    "wh55_ch": {
+      "name": "Lekkage kanaal {channel}"
+    },
+    "wn35_ch": {
+      "name": "Bladnat kanaal {channel}"
+    },
+    "wh54_ch": {
+      "name": "Afstand kanaal {channel}"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Temperatuur"
+      },
+      "humidity": {
+        "name": "Luchtvochtigheid"
+      },
+      "dew_point": {
+        "name": "Dauwpunt"
+      },
+      "feels_like": {
+        "name": "Gevoelstemperatuur"
+      },
+      "wind_chill": {
+        "name": "Windchill"
+      },
+      "heat_index": {
+        "name": "Hitte-index"
+      },
+      "indoor_temperature": {
+        "name": "Binnentemperatuur"
+      },
+      "indoor_humidity": {
+        "name": "Luchtvochtigheid binnen"
+      },
+      "indoor_dew_point": {
+        "name": "Dauwpunt binnen"
+      },
+      "pressure_relative": {
+        "name": "Relatieve luchtdruk"
+      },
+      "pressure_absolute": {
+        "name": "Absolute luchtdruk"
+      },
+      "vpd": {
+        "name": "Dampdrukdeficit"
+      },
+      "wind_speed": {
+        "name": "Windsnelheid"
+      },
+      "wind_speed_avg10m": {
+        "name": "Windsnelheid 10-minutengemiddelde"
+      },
+      "wind_gust": {
+        "name": "Windstoot"
+      },
+      "wind_gust_max_daily": {
+        "name": "Sterkste windstoot vandaag"
+      },
+      "wind_direction": {
+        "name": "Windrichting"
+      },
+      "wind_direction_avg10m": {
+        "name": "Windrichting 10-minutengemiddelde"
+      },
+      "wind_direction_cardinal": {
+        "name": "Windrichting (kompas)"
+      },
+      "solar_radiation": {
+        "name": "Zonnestraling"
+      },
+      "illuminance": {
+        "name": "Verlichtingssterkte"
+      },
+      "uv_index": {
+        "name": "UV-index"
+      },
+      "rain_rate": {
+        "name": "Regenintensiteit"
+      },
+      "rain_event": {
+        "name": "Regen gebeurtenis"
+      },
+      "rain_hourly": {
+        "name": "Regen uur"
+      },
+      "rain_daily": {
+        "name": "Regen vandaag"
+      },
+      "rain_weekly": {
+        "name": "Regen week"
+      },
+      "rain_monthly": {
+        "name": "Regen maand"
+      },
+      "rain_yearly": {
+        "name": "Regen jaar"
+      },
+      "rain_total": {
+        "name": "Regen totaal"
+      },
+      "rain_24h": {
+        "name": "Regen 24 uur"
+      },
+      "capacitor_voltage": {
+        "name": "Condensatorspanning"
+      },
+      "battery": {
+        "name": "Batterij"
+      },
+      "battery_voltage": {
+        "name": "Batterijspanning"
+      },
+      "battery_estimate": {
+        "name": "Batterij (geschat)"
+      },
+      "soil_moisture": {
+        "name": "Bodemvocht"
+      },
+      "soil_ad": {
+        "name": "Bodemvocht ruwe waarde"
+      },
+      "soil_ec": {
+        "name": "Geleidbaarheid"
+      },
+      "soil_ec_ad": {
+        "name": "Geleidbaarheid ruwe waarde"
+      },
+      "soil_temperature": {
+        "name": "Temperatuur voeler"
+      },
+      "lightning_distance": {
+        "name": "Bliksem afstand"
+      },
+      "lightning_count": {
+        "name": "Blikseminslagen vandaag"
+      },
+      "lightning_last": {
+        "name": "Laatste bliksem"
+      },
+      "pm25": {
+        "name": "PM2,5"
+      },
+      "pm25_avg24h": {
+        "name": "PM2,5 24-uursgemiddelde"
+      },
+      "pm10": {
+        "name": "PM10"
+      },
+      "pm10_avg24h": {
+        "name": "PM10 24-uursgemiddelde"
+      },
+      "pm1": {
+        "name": "PM1"
+      },
+      "pm1_avg24h": {
+        "name": "PM1 24-uursgemiddelde"
+      },
+      "pm4": {
+        "name": "PM4"
+      },
+      "pm4_avg24h": {
+        "name": "PM4 24-uursgemiddelde"
+      },
+      "co2": {
+        "name": "CO2"
+      },
+      "co2_avg24h": {
+        "name": "CO2 24-uursgemiddelde"
+      },
+      "leaf_wetness": {
+        "name": "Bladnat"
+      },
+      "depth": {
+        "name": "Afstand"
+      },
+      "depth_index": {
+        "name": "Totale diepte-index"
+      },
+      "air_gap": {
+        "name": "Luchtspleet"
+      },
+      "heater_count": {
+        "name": "Verwarmingsteller"
+      },
+      "black_globe_temperature": {
+        "name": "Globetemperatuur"
+      },
+      "wet_bulb_globe_temperature": {
+        "name": "WBGT"
+      },
+      "runtime": {
+        "name": "Looptijd"
+      },
+      "heap": {
+        "name": "Vrij geheugen"
+      },
+      "interval": {
+        "name": "Verzendinterval"
+      },
+      "unknown": {
+        "name": "Waarde {key}"
+      },
+      "overview_devices": {
+        "name": "Sensoren"
+      },
+      "overview_offline": {
+        "name": "Sensoren offline"
+      },
+      "overview_battery_low": {
+        "name": "Batterij laag"
+      },
+      "overview_battery_critical": {
+        "name": "Batterij kritiek"
+      },
+      "overview_last_data": {
+        "name": "Laatste gegevens ontvangen"
+      }
+    },
+    "binary_sensor": {
+      "leak": {
+        "name": "Lekkage"
+      },
+      "battery_low": {
+        "name": "Batterij zwak"
+      },
+      "raining": {
+        "name": "Regen"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Ecowitt Manager is niet geladen."
+    }
+  },
+  "services": {
+    "check_update": {
+      "name": "Op update controleren",
+      "description": "Controleert direct of er op GitHub een nieuwe versie van Ecowitt Manager is.",
+      "fields": {
+        "entry_id": {
+          "name": "Item",
+          "description": "Alleen nodig als Ecowitt Manager meerdere keren is ingesteld."
+        }
+      }
+    },
+    "clear_events": {
+      "name": "Gebeurtenissenlog wissen",
+      "description": "Wist het gebeurtenissenlog in de kaart.",
+      "fields": {
+        "entry_id": {
+          "name": "Item",
+          "description": "Alleen nodig als Ecowitt Manager meerdere keren is ingesteld."
+        }
+      }
+    }
+  }
+}

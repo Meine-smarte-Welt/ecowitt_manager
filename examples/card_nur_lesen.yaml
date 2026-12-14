@@ -1,0 +1,8 @@
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 3f913d3d5d9c3ae2eb75d014cb132bd5214dbbda7e08521d507b72f153ce6d49
+# Beispiel: Karte nur zum Ansehen (z. B. Wand-Tablet), ohne Bedienelemente und ohne Zahnrad.
+type: custom:ecowitt-manager-card
+title: Wetter
+show_settings: false
+show_search: false
+show_filter_bar: false
+read_only: true

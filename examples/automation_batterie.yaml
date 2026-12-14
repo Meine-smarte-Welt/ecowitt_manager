@@ -1,0 +1,16 @@
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 1658f8c24185441202fbde7bd3451d48532fd1cfd4a11475edaf737025ac19d1
+# Beispiel: Meldung, wenn eine Sensor-Batterie niedrig oder kritisch wird.
+# Voraussetzung: Option "Ereignisse senden" ist eingeschaltet (Standard).
+alias: Ecowitt Batterie niedrig
+description: Sendet eine Nachricht, wenn Ecowitt Manager eine schwache Batterie meldet.
+triggers:
+  - trigger: event
+    event_type: ecowitt_manager_battery_low
+actions:
+  - action: notify.notify
+    data:
+      title: "Ecowitt: Batterie {{ 'kritisch' if trigger.event.data.level == 'critical' else 'niedrig' }}"
+      message: >-
+        {{ trigger.event.data.name }} ({{ trigger.event.data.model }})
+        {%- if trigger.event.data.percent is not none %}: etwa {{ trigger.event.data.percent }} %{% endif %}
+mode: queued

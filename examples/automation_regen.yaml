@@ -1,0 +1,17 @@
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 5e3cd65247faafc96aee5ea511a12b7747ea5d500525f251bd01fd0eaabf5eb1
+# Beispiel: Markise einfahren, wenn es zu regnen beginnt.
+# Voraussetzung: Option "Ereignisse senden" ist eingeschaltet (Standard).
+# Die Entität cover.markise ist ein Platzhalter und muss angepasst werden.
+alias: Ecowitt Regen beginnt
+description: Fährt die Markise ein, sobald Ecowitt Manager Regen meldet.
+triggers:
+  - trigger: event
+    event_type: ecowitt_manager_rain_started
+actions:
+  - action: cover.close_cover
+    target:
+      entity_id: cover.markise
+  - action: notify.notify
+    data:
+      message: "Es regnet ({{ trigger.event.data.rate }} mm/h). Markise wird eingefahren."
+mode: single

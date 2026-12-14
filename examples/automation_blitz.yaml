@@ -1,0 +1,18 @@
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 0f2f70214b03632d43aad8a0613f508320e43445634e3e22645ec8b63d8e1253
+# Beispiel: Warnung bei Blitz in der Nähe (unter 15 km).
+# Voraussetzung: Option "Ereignisse senden" ist eingeschaltet (Standard) und ein WH57.
+alias: Ecowitt Blitz in der Nähe
+description: Warnt, wenn Ecowitt Manager einen Blitz in weniger als 15 km meldet.
+triggers:
+  - trigger: event
+    event_type: ecowitt_manager_lightning_detected
+conditions:
+  - condition: template
+    value_template: "{{ trigger.event.data.distance_km is number and trigger.event.data.distance_km < 15 }}"
+actions:
+  - action: notify.notify
+    data:
+      title: "Gewitter in der Nähe"
+      message: "Blitz in {{ trigger.event.data.distance_km }} km Entfernung erkannt."
+mode: single
+max_exceeded: silent
